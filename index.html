@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kolejna Wskazówka...</title>
+    <style>
+        body {
+            background-color: #1a1a1a; /* Ciemny, elegancki klimat */
+            color: #f2e3c6;
+            font-family: 'Georgia', serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            padding: 30px;
+            max-width: 600px;
+        }
+        button {
+            background-color: #8b0000; /* Głęboka czerwień */
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        button:hover {
+            background-color: #5c0000;
+            transform: scale(1.05);
+        }
+        h1 {
+            font-style: italic;
+            font-size: 2.2em;
+            line-height: 1.6;
+            opacity: 0;
+            display: none;
+            transition: opacity 2s ease-in-out;
+        }
+        .visible {
+            display: block;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <button id="startBtn">Odkryj tajemnicę 🎵</button>
+        <h1 id="hintText">Nasz wspólny czas to najlepsza melodia.<br><br>A teraz kieruj się tam, gdzie ukrył się nasz prywatny cypryjski Wodospad Afrodyty...</h1>
+    </div>
+
+    <!-- Tutaj podpinasz plik audio -->
+    <audio id="bgMusic" src="careless_whisper.mp3"></audio>
+
+    <script>
+        document.getElementById('startBtn').addEventListener('click', function() {
+            const music = document.getElementById('bgMusic');
+            const hint = document.getElementById('hintText');
+            const btn = document.getElementById('startBtn');
+
+            // Odpalenie muzyki i ukrycie przycisku
+            music.play();
+            btn.style.display = 'none';
+            
+            // Pokazanie tekstu z płynnym przejściem
+            hint.style.display = 'block';
+            setTimeout(() => {
+                hint.classList.add('visible');
+            }, 100);
+        });
+    </script>
+
+</body>
+</html>
